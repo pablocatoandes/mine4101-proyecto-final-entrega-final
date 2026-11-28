@@ -1,0 +1,10 @@
+privado/
+parquet_original/
+interno/
+conciliador/
+00_CONTEXTO_PROYECTO.md
+VIF-resultados*
+*Especificaci*
+~$*
+.ipynb_checkpoints/
+__pycache__/
