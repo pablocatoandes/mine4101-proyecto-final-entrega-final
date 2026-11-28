@@ -27,7 +27,7 @@ Modelo que estima cuánto habría crecido el sell-out de una combinación cadena
 ## Organización del repositorio
 | Carpeta | Contenido |
 |---|---|
-| `notebooks/` | `01_calidad_datos`, `02_eda` (primera entrega), `03_preparacion_datos` (preparación, selección de variables y pipeline) y `04_modelado` (validación, tres algoritmos, evaluación, interpretabilidad y prueba con incrementos sintéticos) |
+| `notebooks/` | `00_ejecutar_todo` (corre todo el proyecto), `01_calidad_datos`, `02_eda` (primera entrega), `03_preparacion_datos` (preparación, selección de variables y pipeline) y `04_modelado` (validación, tres algoritmos, evaluación, interpretabilidad y prueba con incrementos sintéticos) |
 | `src/preparacion.py` | Pipeline reproducible: `ConstructorPanel` (fuentes crudas → panel con variables) y `crear_preprocesador` (recorte, escalado, imputación y codificación) |
 | `parquet_anonimo/` | Datos anonimizados: cifras escaladas por factores secretos y códigos seudonimizados. Incluye `ap_mensual/`, la inversión mensual en A&P por firma seudonimizada |
 | `datos_preparados/` | Salida de `03_preparacion_datos`: `panel_modelo.parquet`, insumo de `04_modelado` |
@@ -39,7 +39,7 @@ Modelo que estima cuánto habría crecido el sell-out de una combinación cadena
 ## Ejecución
 1. Clonar el repositorio. La carpeta `parquet_anonimo/` debe quedar en la raíz, al mismo nivel de `notebooks/` y `src/`; los notebooks la leen como `../parquet_anonimo` y se detienen con un mensaje claro si no la encuentran.
 2. `pip install -r requirements.txt` (probado con Python 3.12 y 3.13, pandas 3.0 y scikit-learn 1.9). Los archivos de `datos_preparados/` y `modelos/` ya vienen generados, así que `04_modelado` también puede correrse sin ejecutar antes los demás.
-3. Abrir Jupyter desde la carpeta `notebooks/` y ejecutar en orden: `01_calidad_datos` → `02_eda` → `03_preparacion_datos` → `04_modelado`. Los dos primeros son independientes; `03` genera `datos_preparados/` y `04` genera `modelos/`.
+3. Abrir Jupyter desde la carpeta `notebooks/` y correr `00_ejecutar_todo.ipynb`, que ejecuta los cuatro notebooks en orden, cada uno en un proceso propio, guarda sus resultados y verifica que se generaron `datos_preparados/` y `modelos/`. También se pueden abrir y correr uno por uno: `01_calidad_datos` → `02_eda` → `03_preparacion_datos` → `04_modelado`. Los dos primeros son independientes; `03` genera `datos_preparados/` y `04` genera `modelos/`.
 4. Cada notebook necesita unos 7 GB de memoria libre. `03_preparacion_datos` tarda unos dos minutos y `04_modelado` unos nueve (búsqueda de hiperparámetros con validación cruzada).
 
 ## Uso de IA
