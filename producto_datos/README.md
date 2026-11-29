@@ -1,4 +1,3 @@
-
 # Producto de Datos — Línea Base A&P (Crecimiento Orgánico Sell-Out)
 
 Prototipo funcional desarrollado para el **Punto 11** del proyecto final de *MINE-4101: Ciencia de Datos Aplicada* (Universidad de los Andes).
@@ -17,33 +16,48 @@ El flujo consulta los resultados precalculados del conjunto de prueba (`predicci
 
 ### Pasos de ejecución en local
 
-1. Ubica `predicciones_prueba.parquet` en la carpeta raíz del proyecto (o ajusta la ruta en `api.py` y `dashboard.py` según la ubicación en tu entorno).
+**1. Ubicación de los datos**
 
-2. Abre una terminal en la carpeta `producto_datos` e instala las dependencias:
+Ubicar `predicciones_prueba.parquet` en la carpeta raíz del proyecto (o ajustar la ruta en `api.py` y `dashboard.py` según la ubicación en el entorno de ejecución).
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+**2. Instalación de dependencias**
 
-3. Levanta la API REST (FastAPI) desde la carpeta `producto_datos`:
+Abrir una terminal en la carpeta `producto_datos` y ejecutar:
 
-   ```bash
-   python -m uvicorn api:app --reload
-   ```
+```bash
+python -m pip install -r requirements.txt
+```
 
-   Puedes revisar la documentación interactiva de los endpoints en [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+**3. Ejecución de la API REST (FastAPI)**
 
-4. Abre una segunda terminal en VS Code, entra a `producto_datos` y levanta el dashboard (Streamlit):
+Desde la carpeta `producto_datos`, ejecutar:
 
-   ```bash
-   python -m streamlit run dashboard.py
-   ```
+```bash
+python -m uvicorn api:app --reload
+```
 
-   La aplicación se abrirá en el navegador (por defecto en [http://localhost:8501](http://localhost:8501)). Si en el primer arranque solicita correo, basta con presionar Enter para continuar.
+La documentación interactiva de los endpoints estará disponible en:
+
+[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+**4. Ejecución del dashboard (Streamlit)**
+
+Abrir una segunda terminal en VS Code, ingresar a la carpeta `producto_datos` y ejecutar:
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+La aplicación se abrirá en el navegador, por defecto en:
+
+[http://localhost:8501](http://localhost:8501)
+
+Si durante el primer arranque se solicita un correo electrónico, basta con presionar Enter para continuar.
 
 ## Alcance y criterios de uso
 
 - **Niveles disponibles:** Nacional por marca (agregado de las predicciones por cadena y marca) y Cadena x marca.
-- **Privacidad y anonimización:** Se trabaja sobre ventas agregadas con códigos seudonimizados y factores de anonimización sin exponer información confidencial entre cadenas.
+- **Privacidad y anonimización:** Se trabaja sobre ventas agregadas con códigos seudonimizados y factores de anonimización, sin exponer información confidencial entre cadenas.
 - **Apoyo a la decisión:** Los resultados son un insumo analítico; la decisión presupuestal final recae en los equipos de negocio y finanzas.
+
   
