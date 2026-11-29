@@ -8,7 +8,7 @@ Prototipo funcional desarrollado para el **Punto 11** del proyecto final de *MIN
 
 3. **Aplicación Web / Dashboard (`dashboard.py`):** Interfaz interactiva construida con **Streamlit** y **Plotly** para filtrar nivel, división, marca y periodo, ingresar crecimiento real opcional, visualizar la serie frente a la línea base y descargar resultados en CSV.
 
-## Arquitectura y despliegue local
+## Arquitectura y mecanismo de despliegue local
 
 El flujo consulta los resultados precalculados del conjunto de prueba (`predicciones_prueba.parquet`) a través de la API FastAPI (con respaldo directo al archivo si la API no está levantada) y los presenta en el dashboard web.
 
