@@ -15,3 +15,11 @@ El flujo consulta los resultados precalculados del conjunto de prueba (`predicci
 2. Abre una terminal en la carpeta `producto_datos` e instala las dependencias:
    ```bash
    python -m pip install -r requirements.txt
+3. Levanta la API REST (FastAPI) desde la carpeta producto_datos:
+   ```bash
+   python -m uvicorn api:app --reload
+Puedes revisar la documentación interactiva de los endpoints en http://127.0.0.1:8000/docs
+4. Abre una segunda terminal en VS Code, entra a producto_datos y levanta el dashboard (Streamlit):
+   ```bash
+   python -m streamlit run dashboard.py
+La aplicación se abrirá en el navegador (por defecto en http://localhost:8501). Si en el primer arranque solicita correo, basta con presionar Enter para continuar.
