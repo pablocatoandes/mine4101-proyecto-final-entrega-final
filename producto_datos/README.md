@@ -10,13 +10,13 @@ Prototipo funcional desarrollado para el **Punto 11** del proyecto final de *MIN
 
 ## Arquitectura y mecanismo de despliegue local
 
-El flujo consulta los resultados precalculados del conjunto de prueba (`predicciones_prueba.parquet`) a través de la API FastAPI (con respaldo directo al archivo si la API no está levantada) y los presenta en el dashboard web.
+El flujo consulta los resultados precalculados del conjunto de prueba (`predicciones_prueba.parquet`) a través de la API FastAPI (con respaldo directo al archivo si la API no está levantada) y los presenta en el dashboard web. El cálculo vive en `calculo.py`, compartido por la API y el dashboard: el rango P10–P90 nacional se lee de `modelos/linea_base.joblib` (error fuera de muestra por tamaño de marca, calibrado en validación) y se aplica alrededor de la línea base de cada marca y mes. A nivel cadena x marca se usan los cuantiles conformalizados de cada combinación. Al agregar varias marcas o meses se suman los límites, una aproximación conservadora.
 
 ### Pasos de ejecución en local
 
 **1. Ubicación de los datos**
 
-Ubicar `predicciones_prueba.parquet` en la carpeta raíz del proyecto (o ajustar la ruta en `api.py` y `dashboard.py` según la ubicación en el entorno de ejecución).
+No requiere ningún paso: `api.py` y `dashboard.py` leen `modelos/predicciones_prueba.parquet`, que ya viene en el repositorio (lo genera `04_modelado.ipynb`).
 
 **2. Instalación de dependencias**
 

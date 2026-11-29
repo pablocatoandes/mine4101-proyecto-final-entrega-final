@@ -1,28 +1,21 @@
-from pathlib import Path
-import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import requests
 import streamlit as st
+
+from calculo import RUTA_PARQUET, calcular_linea_base, cargar_predicciones
 
 st.set_page_config(
     page_title="Línea Base A&P · Crecimiento Orgánico Sell-Out",
     layout="wide",
 )
 
-RUTA_BASE = Path(__file__).resolve().parent.parent
-RUTA_PARQUET = RUTA_BASE / "predicciones_prueba.parquet"
 API_URL = "http://127.0.0.1:8000"
 
 
 @st.cache_data
 def cargar_parquet_local() -> pd.DataFrame:
-    df = pd.read_parquet(RUTA_PARQUET)
-    df["Brand"] = df["Brand"].astype(str)
-    df["sk_cadena"] = df["sk_cadena"].astype(str)
-    df["division"] = df["division"].astype(str)
-    df["periodo"] = df["periodo"].astype(int)
-    return df
+    return cargar_predicciones()
 
 
 def calcular_directo(
@@ -35,73 +28,9 @@ def calcular_directo(
     p_hasta: int,
     crec_real_manual: float | None,
 ) -> dict:
-    filtro = df.copy()
-    if division != "Todas":
-        filtro = filtro[filtro["division"] == division]
-    if marca != "Todas":
-        filtro = filtro[filtro["Brand"] == marca]
-    if nivel == "Cadena x marca" and cadena != "Todas":
-        filtro = filtro[filtro["sk_cadena"] == cadena]
-    filtro = filtro[(filtro["periodo"] >= p_desde) & (filtro["periodo"] <= p_hasta)]
+    # Mismo cálculo que la API (calculo.py), usado cuando la API no está levantada
+    return calcular_linea_base(df, nivel, division, marca, cadena, p_desde, p_hasta, crec_real_manual)
 
-    if filtro.empty:
-        return {}
-
-    if nivel == "Cadena x marca":
-        agrupado = filtro.groupby(
-            ["periodo", "division", "Brand", "sk_cadena"], as_index=False
-        )[["so_unidades", "unidades_anio_anterior", "esperada"]].sum()
-        p10_pct = float(np.expm1(filtro["p10"].mean()) * 100)
-        p90_pct = float(np.expm1(filtro["p90"].mean()) * 100)
-    else:
-        agrupado = filtro.groupby(["periodo", "division", "Brand"], as_index=False)[
-            ["so_unidades", "unidades_anio_anterior", "esperada"]
-        ].sum()
-        err_log = np.log(
-            np.clip(agrupado["so_unidades"], 1e-6, None)
-            / np.clip(agrupado["esperada"], 1e-6, None)
-        )
-        p10_pct = float(np.expm1(np.percentile(err_log, 10)) * 100)
-        p90_pct = float(np.expm1(np.percentile(err_log, 90)) * 100)
-
-    base_total = float(agrupado["unidades_anio_anterior"].sum())
-    esp_total = float(agrupado["esperada"].sum())
-    real_total = float(agrupado["so_unidades"].sum())
-
-    esp_pct = ((esp_total / base_total) - 1) * 100 if base_total > 0 else 0.0
-    obs_pct = ((real_total / base_total) - 1) * 100 if base_total > 0 else 0.0
-    real_pct = crec_real_manual if crec_real_manual is not None else obs_pct
-    inc_pts = round(real_pct - esp_pct, 2)
-
-    if real_pct > p90_pct:
-        estado = "Por encima del rango orgánico"
-    elif real_pct < p10_pct:
-        estado = "Por debajo del rango orgánico"
-    else:
-        estado = "Dentro del rango: no distinguible de la base"
-
-    serie = (
-        agrupado.groupby("periodo", as_index=False)[
-            ["so_unidades", "unidades_anio_anterior", "esperada"]
-        ]
-        .sum()
-        .sort_values("periodo")
-    )
-    serie["crec_real_pct"] = ((serie["so_unidades"] / serie["unidades_anio_anterior"]) - 1) * 100
-    serie["crec_base_pct"] = ((serie["esperada"] / serie["unidades_anio_anterior"]) - 1) * 100
-    serie["rango_p10_pct"] = p10_pct
-    serie["rango_p90_pct"] = p90_pct
-
-    return {
-        "nivel": nivel,
-        "crecimiento_organico_esperado_pct": round(esp_pct, 2),
-        "rango_p10_pct": round(p10_pct, 2),
-        "rango_p90_pct": round(p90_pct, 2),
-        "crecimiento_real_pct": round(real_pct, 2),
-        "incremental_atribuible_pts": inc_pts,
-        "estado_rango": estado,
-        "serie_mensual": serie.round(2).to_dict(orient="records"),
-    }
 
 
 st.title("Línea base A&P · Crecimiento orgánico del sell-out")
