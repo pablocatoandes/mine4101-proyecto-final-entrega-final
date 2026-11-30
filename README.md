@@ -7,6 +7,9 @@ MINE-4101 Ciencia de Datos Aplicada, Universidad de los Andes. Proyecto final co
 - Julio Cesar Cardenas Ortiz
 - Iván Herrera Pinto
 
+## Video de la exposición
+[https://youtu.be/cxkYMJoXsXk](https://youtu.be/cxkYMJoXsXk)
+
 ## Alcance
 Modelo que estima cuánto habría crecido el sell-out de una combinación cadena × marca sin campaña. Esa línea base separa el crecimiento orgánico del incremental: incremental = crecimiento real − crecimiento orgánico.
 
